@@ -1,102 +1,66 @@
-# Mobile Phone Lucky Number searching Toolkit (Thai)
+# เครื่องมือค้นหาเบอร์มงคล AIS และ True–dtac
 
-Search, watch, and track Thai lucky numbers from True-dtac's online store
-(`store.true.th`), right from your terminal.
+ค้นหาเบอร์มือถือไทยตามแพตเทิร์นและงบประมาณ แล้วเช็กสถานะกับผู้ให้บริการก่อนเลือกซื้อ ใช้งานได้ทั้งผ่านเว็บและโปรแกรม Python โดยเว็บรองรับ AIS และ True–dtac ส่วนโปรแกรม Python ใช้ข้อมูลจาก True–dtac
 
-## What it does
+## ใช้งานผ่านเว็บ
 
-One tool (`lucky.py`) provides:
+[เปิดเว็บค้นหาเบอร์มงคล](https://lucky-number-web-lac.vercel.app/)
 
-- **Find numbers** — repeats (tong/quad/rare structures), easy-to-remember patterns
-  (54321, 1234, ABAB pairs), patterns (ends/contains/starts), digit templates
-  (`0658XXXXXX`), must/must-not digits, best value (numerology stars per baht),
-  random pick, and exact-number lookup
-- **Watch & check availability (live)** — check specific numbers against
-  True's API, scan for memorable numbers currently in stock, and a watch loop
-  that beeps when it finds something interesting
-- **Update dataset** — refresh the local pool from True's API (quick or full)
-- **My numbers** — track your own numbers alongside the store pool
-- **Stats & tips** — dataset overview and buying guidance
+1. ค้นหาเบอร์ที่สนใจ แล้วกด **เช็กเบอร์** เพื่อสอบถามสถานะของเบอร์นั้นกับผู้ให้บริการ
+2. หากยังมีเบอร์ ให้ไปที่หน้าค้นหาของ AIS หรือ True ในแท็บเดิม กดปุ่มย้อนกลับของเบราว์เซอร์เพื่อกลับมาที่เว็บนี้
+3. เลือกเบอร์และดำเนินการซื้อด้วยตัวเองบนเว็บไซต์ทางการ เว็บนี้ไม่จองเบอร์และไม่เรียกใช้ระบบซื้อเดิม
 
-## Quick start
+ผลการเช็กจะแสดงคำเตือนหลังผ่านไป 1 นาที แต่ยังเปิดลิงก์ได้ การเช็กสำเร็จไม่ได้รับประกันว่าเบอร์จะยังว่างเมื่อไปถึงหน้าซื้อ
+
+### ความสดของข้อมูล
+
+- รายการเบอร์ประกอบด้วยรายการเบอร์มงคลสาธารณะของ AIS และตัวอย่างสุ่มจาก True–dtac จึงไม่ใช่รายการ True–dtac ทั้งหมด
+- **งานรีเฟรชและเผยแพร่ข้อมูลอัตโนมัติหยุดอยู่ในขณะนี้** เว็บยังแสดงชุดข้อมูลล่าสุดที่เผยแพร่ไว้ และขึ้นคำเตือนเมื่อข้อมูลเก่ากว่า 8 ชั่วโมง ควรเช็กสถานะรายเบอร์ก่อนซื้อ
+- เมื่อเปิดงานอัตโนมัติ ระบบตั้งเวลาอัปเดตทุก 6 ชั่วโมง ส่วนหน้าที่เปิดค้างจะเช็กว่ามีชุดข้อมูลใหม่ทุก 5 นาที
+- การกดรีเฟรชบนเว็บเพิ่มตัวอย่างใหม่บางส่วน ไม่ได้แทนที่รายการทั้งหมด เวลาอัปเดตชุดข้อมูลและเวลาเก็บตัวอย่างใหม่แสดงแยกกัน
+- ถ้าดึงข้อมูลไม่สำเร็จหรือรูปแบบข้อมูลไม่ถูกต้อง ระบบจะเก็บชุดเดิมไว้ ไม่ตีความว่าเบอร์หมด
+
+## ใช้งานผ่าน Python
 
 ```bash
 python lucky.py
 ```
 
-That's it, everything is under one menu.
+ทุกฟังก์ชันอยู่ในเมนูเดียว:
 
-## Web app: AIS, True and dtac
+- **ค้นหาเบอร์:** เลขซ้ำ เลขจำง่าย เช่น 54321, 1234 หรือ ABAB ค้นหาตามเลขนำหน้า เลขท้าย หรือเลขที่มีอยู่ในเบอร์ ใช้รูปแบบอย่าง `0658XXXXXX` กรองเลขที่ต้องการหรือไม่ต้องการ เทียบคะแนนต่อราคา สุ่มเบอร์ หรือค้นหาแบบตรงตัว
+- **เฝ้าดูและเช็กสถานะ:** เช็กเบอร์กับ True ค้นหาเบอร์จำง่ายที่ยังว่าง หรือเปิดการเฝ้าดูพร้อมเสียงแจ้งเตือนเมื่อพบเบอร์ที่เข้าเงื่อนไข
+- **อัปเดตข้อมูล:** ดึงตัวอย่างจาก True แบบเร็วหรือแบบเต็ม
+- **เบอร์ของฉัน สถิติ และคำแนะนำ:** เก็บรายการเบอร์ส่วนตัว ดูภาพรวมชุดข้อมูล และอ่านคำแนะนำก่อนซื้อ
 
-[Open the web app](https://lucky-number-web-lac.vercel.app/).
+### ไฟล์ข้อมูล
 
-Click **เช็กเบอร์** to perform a read-only, exact-number availability
-check. If the provider reports the number available, continue to the matching
-AIS or True search page in the same tab. Use the browser's Back action to return.
-Select and complete checkout yourself in that browser
-session. The web app does not reserve numbers or call the legacy buy service.
-A check shows a stale warning after one minute, without blocking the link; even a successful check cannot guarantee
-availability by the time you reach True.
+โปรแกรมตรวจหาไฟล์ที่มีให้เอง ไม่จำเป็นต้องมีครบ
 
-The catalog combines AIS's complete public lucky-number listing with a
-random-sampled True-dtac snapshot and is rebuilt on a six-hour schedule.
-Open pages check for a newer snapshot every five minutes. Manual refresh adds
-a small fresh sample, not a full inventory replacement. The displayed snapshot
-timestamp and sample timestamp are intentionally separate. Failed or malformed
-responses preserve the current catalog; they are not treated as sold-out results.
-Snapshots older than eight hours show a warning.
+| ไฟล์ | ใช้สำหรับ |
+| --- | --- |
+| `all_numbers.csv` | รายการหลัก: `msisdn, grade, price_baht_month, sum, luckyTypes, pool(s)` |
+| `numbers_*.csv` | รายการแยกกลุ่ม เช่น rahu, universal, khanthep, naga, ajchang, emperor |
+| `numbers_prices.csv` | รายการเบอร์และราคา |
+| `my_numbers.csv` | เบอร์ของคุณ |
+| `watchlist.txt` | เบอร์ที่ต้องการเฝ้าดู |
 
-No local bridge or PC is required for the deployed web app. The legacy
-`buy_bridge.py` and `buy_worker.py` are separate, opt-in tools; they are no longer
-called by the web UI and can reserve numbers if run manually.
+True ส่งตัวอย่างสุ่มในแต่ละคำขอ โปรแกรมจึงเก็บหลายตัวอย่าง ตัดรายการซ้ำ แล้วกรองและจัดอันดับจากข้อมูลในเครื่อง ควรใช้เมนู **Watch → Check** เพื่อยืนยันสถานะก่อนซื้อ
 
-The deployed app has no database. GitHub Actions builds `numbers.json` and
-`meta.json`, then Vercel serves those static snapshot files alongside read-only
-serverless availability endpoints. Favorites stay only in each visitor's browser.
+### สิ่งที่ต้องมี
 
-The front page can also show a small privacy-friendly traffic badge backed by Vercel Web Analytics. To enable it, turn on Web Analytics for the Vercel project and add the server-only `VERCEL_ANALYTICS_TOKEN` environment variable (plus `VERCEL_ANALYTICS_PROJECT_ID` and `VERCEL_ANALYTICS_TEAM_ID` only if the project defaults are not used). If the token is absent, the badge stays hidden and the rest of the site works normally.
+- Python 3.9 ขึ้นไป สำหรับ `lucky.py` ใช้เฉพาะไลบรารีมาตรฐาน
+- เว็บที่เผยแพร่แล้วไม่ต้องเปิดคอมพิวเตอร์ทิ้งไว้หรือรันโปรแกรมเชื่อมต่อในเครื่อง
+- `buy_bridge.py` และ `buy_worker.py` เป็นเครื่องมือเดิมที่แยกจากหน้าเว็บ หากเลือกใช้งานเอง เครื่องมือสามารถจองเบอร์ได้ และตัวทำงานผ่านเบราว์เซอร์ต้องติดตั้ง Playwright ด้วย `pip install playwright && playwright install chromium`
 
-## Deployment checks
+## การเผยแพร่และการทดสอบ
 
-GitHub Actions runs Node API/catalog regression tests, Python exporter safety
-tests, the production build, and a dependency audit on pull requests. The
-production workflow also runs regression tests, rejects unhealthy catalog
-fetches, serializes deployments, verifies the Vercel project ID, and runs
-read-only production API/catalog checks after deployment. Tests do not purchase
-or reserve numbers.
+เว็บไม่มีฐานข้อมูล GitHub Actions สร้าง `numbers.json` และ `meta.json` ส่วน Vercel ให้บริการไฟล์ชุดข้อมูลและช่องทางเช็กสถานะแบบอ่านอย่างเดียว เบอร์โปรดเก็บในเบราว์เซอร์ของแต่ละคนเท่านั้น
 
-## Data
+เว็บสามารถแสดงป้ายยอดเข้าชมจาก Vercel Web Analytics ได้ เปิด Web Analytics ในโปรเจกต์แล้วตั้งค่า `VERCEL_ANALYTICS_TOKEN` ฝั่งเซิร์ฟเวอร์ รวมถึง `VERCEL_ANALYTICS_PROJECT_ID` และ `VERCEL_ANALYTICS_TEAM_ID` หากไม่ใช้ค่าโปรเจกต์เริ่มต้น ถ้าไม่ตั้งโทเคน เว็บยังทำงานได้ตามปกติ เพียงไม่แสดงป้าย
 
-The tool reads these files (all optional; it auto-detects what's present):
+งาน **Quality checks** ตรวจ API และชุดข้อมูลด้วย Node ตรวจความปลอดภัยของตัวส่งออกด้วย Python ทดสอบการ build และตรวจ dependencies ใน pull request งานเผยแพร่ **Refresh lucky numbers** ซึ่งหยุดอยู่ตอนนี้ จะตรวจชุดข้อมูลก่อนเผยแพร่ ไม่รันงานเผยแพร่ซ้อนกัน ตรวจรหัสโปรเจกต์ Vercel และตรวจเว็บจริงหลังเผยแพร่ การทดสอบไม่ซื้อหรือจองเบอร์
 
-| File | Purpose |
-|---|---|
-| `all_numbers.csv` | Master pool — `msisdn, grade, price_baht_month, sum, luckyTypes, pool(s)` |
-| `numbers_*.csv` | Per-pool dumps (rahu, universal, khanthep, naga, ajchang, emperor) |
-| `numbers_prices.csv` | Minimal number + price only |
-| `my_numbers.csv` | Your own numbers |
-| `watchlist.txt` | Numbers to keep checking |
+## ข้อควรทราบ
 
-The dataset is a **sampled snapshot** of True's inventory, not a complete list.
-Numbers sell out fast, so always verify availability live (Watch → Check)
-before buying.
-
-## How it works
-
-True's store is a JavaScript app that loads numbers from a JSON API
-(`POST /api/lucky-number/product-list`). The API returns **random samples**
-per request, so the tool draws many samples and dedupes to build a near-complete
-pool locally, then filters/ranks it instantly.
-
-## Requirements
-
-- Python 3.9+
-- Stdlib only for `lucky.py` (search/watch/update)
-- `playwright` (+ `playwright install chromium`) for the browser-automation
-  buy worker: `pip install playwright && playwright install chromium`
-
-## Disclaimer
-
-For personal research use. Lucky numbers are a cultural/entertainment product;
-rarity and pattern scores are descriptive, not a guarantee of luck or value.
-Buying is done through True's official website.
+ใช้เพื่อค้นคว้าส่วนตัวและความบันเทิง คะแนนหรือความหายากของแพตเทิร์นไม่ได้รับประกันโชคหรือมูลค่า โปรดตรวจราคา เงื่อนไข และสถานะกับผู้ให้บริการก่อนซื้อ
